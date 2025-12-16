@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Threading;
 using Avalonia;
 using AimmyLinux.Core;
@@ -16,6 +17,22 @@ class Program
 
         // Initialize configuration
         ConfigManager.Initialize();
+
+        // Check if this is first run
+        var setupFlagFile = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+            ".config", "aimmy-linux", ".setup_complete"
+        );
+
+        // Allow force setup with --setup flag
+        bool forceSetup = args.Length > 0 && args[0] == "--setup";
+        bool isFirstRun = !File.Exists(setupFlagFile) || forceSetup;
+
+        if (isFirstRun)
+        {
+            Console.WriteLine("🎉 First time launch detected!");
+            Console.WriteLine("Starting setup wizard...\n");
+        }
 
         // Start Avalonia UI
         BuildAvaloniaApp()
