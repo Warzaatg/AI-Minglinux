@@ -1,0 +1,279 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AimmyLinux.UI.SetupWizard"
+        Title="Aimmy Linux - First Time Setup"
+        Width="800" Height="600"
+        MinWidth="800" MinHeight="600"
+        Background="#1e1e1e"
+        Foreground="#ffffff"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2d2d2d" Padding="20">
+            <StackPanel>
+                <TextBlock Text="👋 Welcome to Aimmy Linux!" 
+                           FontSize="28" 
+                           FontWeight="Bold" 
+                           HorizontalAlignment="Center"
+                           Foreground="#00d9ff"/>
+                <TextBlock x:Name="SubtitleText"
+                           Text="Let's get you set up in a few easy steps" 
+                           FontSize="14" 
+                           HorizontalAlignment="Center"
+                           Foreground="#888888"
+                           Margin="0,10,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Margin="40,30" Spacing="20" x:Name="ContentPanel">
+                
+                <!-- Step 1: Welcome -->
+                <Border x:Name="Step1" Background="#2d2d2d" CornerRadius="8" Padding="25" IsVisible="True">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="🚀 Step 1: System Detection" FontSize="22" FontWeight="Bold"/>
+                        <Separator Background="#555"/>
+                        
+                        <TextBlock TextWrapping="Wrap" FontSize="14" LineHeight="22">
+                            <Run Text="We'll automatically detect your hardware and configure optimal settings for your system."/>
+                            <LineBreak/><LineBreak/>
+                            <Run Text="This wizard will:"/>
+                            <LineBreak/>
+                            <Run Text="  • Detect your CPU, RAM, and GPU"/>
+                            <LineBreak/>
+                            <Run Text="  • Find connected controllers"/>
+                            <LineBreak/>
+                            <Run Text="  • Configure memory limits"/>
+                            <LineBreak/>
+                            <Run Text="  • Set up optimal inference settings"/>
+                            <LineBreak/>
+                            <Run Text="  • Test your controller (if connected)"/>
+                        </TextBlock>
+
+                        <Button Content="▶ Start Detection" 
+                                Height="50" 
+                                FontSize="16"
+                                Background="#00cc66"
+                                HorizontalAlignment="Center"
+                                MinWidth="200"
+                                Margin="0,20,0,0"
+                                Click="StartDetection_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Step 2: Hardware Detection -->
+                <Border x:Name="Step2" Background="#2d2d2d" CornerRadius="8" Padding="25" IsVisible="False">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="🔍 Step 2: Detecting Hardware..." FontSize="22" FontWeight="Bold"/>
+                        <Separator Background="#555"/>
+                        
+                        <StackPanel Spacing="10">
+                            <TextBlock x:Name="DetectCPUText" Text="⏳ Detecting CPU..." FontSize="14"/>
+                            <TextBlock x:Name="DetectRAMText" Text="⏳ Detecting RAM..." FontSize="14"/>
+                            <TextBlock x:Name="DetectGPUText" Text="⏳ Detecting GPU..." FontSize="14"/>
+                            <TextBlock x:Name="DetectControllerText" Text="⏳ Scanning for controllers..." FontSize="14"/>
+                            <TextBlock x:Name="DetectDisplayText" Text="⏳ Detecting display server..." FontSize="14"/>
+                        </StackPanel>
+
+                        <ProgressBar x:Name="DetectionProgress" 
+                                     IsIndeterminate="True" 
+                                     Height="4"
+                                     Margin="0,20,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Step 3: System Info -->
+                <Border x:Name="Step3" Background="#2d2d2d" CornerRadius="8" Padding="25" IsVisible="False">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="✅ Step 3: System Information" FontSize="22" FontWeight="Bold"/>
+                        <Separator Background="#555"/>
+                        
+                        <Border Background="#3d3d3d" CornerRadius="5" Padding="15">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Hardware Detected:" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock x:Name="InfoCPUText" FontSize="14" Foreground="#aaaaaa"/>
+                                <TextBlock x:Name="InfoRAMText" FontSize="14" Foreground="#aaaaaa"/>
+                                <TextBlock x:Name="InfoGPUText" FontSize="14" Foreground="#aaaaaa"/>
+                                <TextBlock x:Name="InfoControllerText" FontSize="14" Foreground="#aaaaaa"/>
+                                <TextBlock x:Name="InfoDisplayText" FontSize="14" Foreground="#aaaaaa"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#3d3d3d" CornerRadius="5" Padding="15">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Recommended Settings:" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock x:Name="RecommendMemoryText" FontSize="14" Foreground="#00cc66"/>
+                                <TextBlock x:Name="RecommendInferenceText" FontSize="14" Foreground="#00cc66"/>
+                                <TextBlock x:Name="RecommendFPSText" FontSize="14" Foreground="#00cc66"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Content="✅ Apply Recommendations" 
+                                Height="50" 
+                                FontSize="16"
+                                Background="#00cc66"
+                                HorizontalAlignment="Center"
+                                MinWidth="250"
+                                Margin="0,10,0,0"
+                                Click="ApplyRecommendations_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Step 4: Controller Setup -->
+                <Border x:Name="Step4" Background="#2d2d2d" CornerRadius="8" Padding="25" IsVisible="False">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="🎮 Step 4: Controller Setup" FontSize="22" FontWeight="Bold"/>
+                        <Separator Background="#555"/>
+                        
+                        <TextBlock x:Name="ControllerStatusText" 
+                                   TextWrapping="Wrap" 
+                                   FontSize="14" 
+                                   LineHeight="22"/>
+
+                        <Border x:Name="ControllerTestPanel" Background="#3d3d3d" CornerRadius="5" Padding="20" IsVisible="False">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="Controller Test" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock Text="Press buttons on your controller to test:" FontSize="14"/>
+                                
+                                <StackPanel Spacing="8" Margin="0,10,0,0">
+                                    <TextBlock x:Name="TestButtonText" Text="Buttons: None" FontSize="14" Foreground="#aaaaaa"/>
+                                    <TextBlock x:Name="TestTriggerText" Text="Triggers: L:0.00 R:0.00" FontSize="14" Foreground="#aaaaaa"/>
+                                    <TextBlock x:Name="TestStickText" Text="Left Stick: X:0.00 Y:0.00" FontSize="14" Foreground="#aaaaaa"/>
+                                </StackPanel>
+
+                                <Button x:Name="TestVibrateButton"
+                                        Content="Test Vibration" 
+                                        Height="40"
+                                        HorizontalAlignment="Center"
+                                        MinWidth="180"
+                                        Margin="0,10,0,0"
+                                        Click="TestVibration_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="15" Margin="0,10,0,0">
+                            <Button Content="Skip Controller Setup" 
+                                    Height="45" 
+                                    MinWidth="180"
+                                    Click="SkipController_Click"/>
+                            <Button Content="➡ Next" 
+                                    Height="45" 
+                                    MinWidth="180"
+                                    Background="#00cc66"
+                                    Click="NextFromController_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Step 5: Model Selection -->
+                <Border x:Name="Step5" Background="#2d2d2d" CornerRadius="8" Padding="25" IsVisible="False">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="🤖 Step 5: Load AI Model" FontSize="22" FontWeight="Bold"/>
+                        <Separator Background="#555"/>
+                        
+                        <TextBlock TextWrapping="Wrap" FontSize="14" LineHeight="22">
+                            <Run Text="Aimmy needs a YOLOv8 ONNX model to detect targets."/>
+                            <LineBreak/><LineBreak/>
+                            <Run Text="You can:"/>
+                            <LineBreak/>
+                            <Run Text="  • Load an existing model from disk"/>
+                            <LineBreak/>
+                            <Run Text="  • Copy models from the original Aimmy to: "/>
+                            <Run x:Name="ModelPathText" Text="/app/AimmyLinux/models/" FontWeight="Bold" Foreground="#00d9ff"/>
+                        </TextBlock>
+
+                        <Border Background="#3d3d3d" CornerRadius="5" Padding="15">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="Available Models:" FontWeight="Bold" FontSize="14"/>
+                                <ListBox x:Name="ModelListBox" 
+                                         Height="150" 
+                                         Background="#2d2d2d"
+                                         SelectionChanged="ModelList_SelectionChanged"/>
+                                <TextBlock x:Name="NoModelsText" 
+                                           Text="No models found. Please load one manually." 
+                                           FontSize="13" 
+                                           Foreground="#ff6b6b"
+                                           IsVisible="True"/>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="15" Margin="0,10,0,0">
+                            <Button Content="📁 Browse for Model" 
+                                    Height="45" 
+                                    MinWidth="180"
+                                    Click="BrowseModel_Click"/>
+                            <Button x:Name="LoadModelButton"
+                                    Content="➡ Load & Continue" 
+                                    Height="45" 
+                                    MinWidth="180"
+                                    Background="#00cc66"
+                                    IsEnabled="False"
+                                    Click="LoadModel_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Step 6: Complete -->
+                <Border x:Name="Step6" Background="#2d2d2d" CornerRadius="8" Padding="25" IsVisible="False">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="🎉 Setup Complete!" FontSize="22" FontWeight="Bold" Foreground="#00cc66"/>
+                        <Separator Background="#555"/>
+                        
+                        <TextBlock TextWrapping="Wrap" FontSize="14" LineHeight="22">
+                            <Run Text="Aimmy Linux is now configured and ready to use!"/>
+                            <LineBreak/><LineBreak/>
+                            <Run Text="Quick Tips:"/>
+                            <LineBreak/>
+                            <Run Text="  • Click 'Start Aim Assist' in the main window"/>
+                            <LineBreak/>
+                            <Run Text="  • Hold Right Trigger (or configured button) to activate"/>
+                            <LineBreak/>
+                            <Run Text="  • Aim near targets - AI will adjust your crosshair"/>
+                            <LineBreak/>
+                            <Run Text="  • Feel vibration when target is detected"/>
+                            <LineBreak/>
+                            <Run Text="  • Adjust settings anytime in the Settings tab"/>
+                        </TextBlock>
+
+                        <Border Background="#3d3d3d" CornerRadius="5" Padding="15">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Your Configuration:" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock x:Name="SummaryText" FontSize="13" Foreground="#aaaaaa" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Content="✅ Finish & Launch" 
+                                Height="50" 
+                                FontSize="16"
+                                Background="#00cc66"
+                                HorizontalAlignment="Center"
+                                MinWidth="250"
+                                Margin="0,20,0,0"
+                                Click="Finish_Click"/>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer Progress -->
+        <Border Grid.Row="2" Background="#2d2d2d" Padding="20" BorderBrush="#555" BorderThickness="0,1,0,0">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Ellipse x:Name="Progress1" Width="12" Height="12" Fill="#00cc66"/>
+                    <Ellipse x:Name="Progress2" Width="12" Height="12" Fill="#555"/>
+                    <Ellipse x:Name="Progress3" Width="12" Height="12" Fill="#555"/>
+                    <Ellipse x:Name="Progress4" Width="12" Height="12" Fill="#555"/>
+                    <Ellipse x:Name="Progress5" Width="12" Height="12" Fill="#555"/>
+                    <Ellipse x:Name="Progress6" Width="12" Height="12" Fill="#555"/>
+                </StackPanel>
+                <TextBlock x:Name="StepIndicator" Text="Step 1 of 6" Grid.Column="1" VerticalAlignment="Center" Foreground="#888888"/>
+            </Grid>
+        </Border>
+
+    </Grid>
+</Window>
