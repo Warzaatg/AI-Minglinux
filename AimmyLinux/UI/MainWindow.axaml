@@ -1,0 +1,255 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AimmyLinux.UI.MainWindow"
+        Title="Aimmy Linux - AI Aim Assist"
+        Width="900" Height="700"
+        MinWidth="800" MinHeight="600"
+        Background="#1e1e1e"
+        Foreground="#ffffff"
+        Icon="/Assets/icon.png"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="10">
+        
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="🎯 Aimmy Linux Edition" 
+                       FontSize="28" 
+                       FontWeight="Bold" 
+                       HorizontalAlignment="Center"
+                       Foreground="#00d9ff"/>
+            <TextBlock Text="Lightweight AI Aim Assist for Linux" 
+                       FontSize="14" 
+                       HorizontalAlignment="Center"
+                       Foreground="#888888"
+                       Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <!-- Main Content -->
+        <TabControl Grid.Row="1" Background="#2d2d2d" BorderThickness="0">
+            
+            <!-- Status Tab -->
+            <TabItem Header="🟢 Status">
+                <ScrollViewer>
+                    <StackPanel Margin="20" Spacing="15">
+                        
+                        <!-- Status Cards -->
+                        <Border Background="#3d3d3d" CornerRadius="8" Padding="20">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="System Status" FontSize="18" FontWeight="Bold"/>
+                                <Separator Background="#555"/>
+                                
+                                <StackPanel Spacing="8">
+                                    <TextBlock x:Name="StatusModelText" Text="Model: Not Loaded" FontSize="14"/>
+                                    <TextBlock x:Name="StatusActiveText" Text="Status: Inactive" FontSize="14"/>
+                                    <TextBlock x:Name="StatusFPSText" Text="FPS: 0" FontSize="14"/>
+                                    <TextBlock x:Name="StatusMemoryText" Text="Memory: 0 MB" FontSize="14"/>
+                                    <TextBlock x:Name="StatusControllerText" Text="Controller: Disconnected" FontSize="14"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Quick Actions -->
+                        <Border Background="#3d3d3d" CornerRadius="8" Padding="20">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="Quick Actions" FontSize="18" FontWeight="Bold"/>
+                                <Separator Background="#555"/>
+                                
+                                <StackPanel Spacing="10">
+                                    <Button x:Name="ToggleActiveButton" 
+                                            Content="▶ Start Aim Assist" 
+                                            HorizontalAlignment="Stretch"
+                                            Height="40"
+                                            FontSize="16"
+                                            Background="#00cc66"
+                                            Click="ToggleActive_Click"/>
+                                    
+                                    <Button x:Name="LoadModelButton" 
+                                            Content="📁 Load Model" 
+                                            HorizontalAlignment="Stretch"
+                                            Height="40"
+                                            Click="LoadModel_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Settings Tab -->
+            <TabItem Header="⚙️ Settings">
+                <ScrollViewer>
+                    <StackPanel Margin="20" Spacing="15">
+                        
+                        <!-- Memory Settings -->
+                        <Border Background="#3d3d3d" CornerRadius="8" Padding="20">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="🧠 Memory Settings" FontSize="18" FontWeight="Bold"/>
+                                <Separator Background="#555"/>
+                                
+                                <StackPanel Spacing="12">
+                                    <DockPanel>
+                                        <TextBlock Text="Max Memory (MB):" VerticalAlignment="Center" Width="200"/>
+                                        <TextBlock x:Name="MaxMemoryValue" Text="400" VerticalAlignment="Center" Margin="10,0"/>
+                                        <Slider x:Name="MaxMemorySlider" 
+                                                Minimum="100" Maximum="800" Value="400" 
+                                                TickFrequency="50"
+                                                ValueChanged="MaxMemory_Changed"/>
+                                    </DockPanel>
+                                    
+                                    <CheckBox x:Name="LowMemoryModeCheck" Content="Low Memory Mode" 
+                                              IsChecked="False"
+                                              Checked="LowMemoryMode_Changed"
+                                              Unchecked="LowMemoryMode_Changed"/>
+                                    
+                                    <CheckBox x:Name="UnloadModelCheck" Content="Unload Model When Inactive" 
+                                              IsChecked="True"
+                                              Checked="UnloadModel_Changed"
+                                              Unchecked="UnloadModel_Changed"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- AI Settings -->
+                        <Border Background="#3d3d3d" CornerRadius="8" Padding="20">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="🤖 AI Settings" FontSize="18" FontWeight="Bold"/>
+                                <Separator Background="#555"/>
+                                
+                                <StackPanel Spacing="12">
+                                    <DockPanel>
+                                        <TextBlock Text="Inference Provider:" VerticalAlignment="Center" Width="200"/>
+                                        <ComboBox x:Name="InferenceProviderCombo" 
+                                                  SelectedIndex="0"
+                                                  SelectionChanged="InferenceProvider_Changed">
+                                            <ComboBoxItem Content="CPU"/>
+                                            <ComboBoxItem Content="CUDA (NVIDIA GPU)"/>
+                                        </ComboBox>
+                                    </DockPanel>
+                                    
+                                    <DockPanel>
+                                        <TextBlock Text="Min Confidence:" VerticalAlignment="Center" Width="200"/>
+                                        <TextBlock x:Name="ConfidenceValue" Text="0.50" VerticalAlignment="Center" Margin="10,0"/>
+                                        <Slider x:Name="ConfidenceSlider" 
+                                                Minimum="0.1" Maximum="0.95" Value="0.5" 
+                                                TickFrequency="0.05"
+                                                ValueChanged="Confidence_Changed"/>
+                                    </DockPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Controller Settings -->
+                        <Border Background="#3d3d3d" CornerRadius="8" Padding="20">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="🎮 Controller Settings" FontSize="18" FontWeight="Bold"/>
+                                <Separator Background="#555"/>
+                                
+                                <StackPanel Spacing="12">
+                                    <CheckBox x:Name="ControllerEnabledCheck" Content="Enable Controller Support" 
+                                              IsChecked="True"
+                                              Checked="ControllerEnabled_Changed"
+                                              Unchecked="ControllerEnabled_Changed"/>
+                                    
+                                    <CheckBox x:Name="ControllerVibrationCheck" Content="Vibration Feedback" 
+                                              IsChecked="True"
+                                              Checked="ControllerVibration_Changed"
+                                              Unchecked="ControllerVibration_Changed"/>
+                                    
+                                    <DockPanel>
+                                        <TextBlock Text="Deadzone:" VerticalAlignment="Center" Width="200"/>
+                                        <TextBlock x:Name="DeadzoneValue" Text="0.15" VerticalAlignment="Center" Margin="10,0"/>
+                                        <Slider x:Name="DeadzoneSlider" 
+                                                Minimum="0.0" Maximum="0.5" Value="0.15" 
+                                                TickFrequency="0.05"
+                                                ValueChanged="Deadzone_Changed"/>
+                                    </DockPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Mouse Settings -->
+                        <Border Background="#3d3d3d" CornerRadius="8" Padding="20">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="🖎 Mouse Settings" FontSize="18" FontWeight="Bold"/>
+                                <Separator Background="#555"/>
+                                
+                                <StackPanel Spacing="12">
+                                    <DockPanel>
+                                        <TextBlock Text="Sensitivity:" VerticalAlignment="Center" Width="200"/>
+                                        <TextBlock x:Name="SensitivityValue" Text="0.80" VerticalAlignment="Center" Margin="10,0"/>
+                                        <Slider x:Name="SensitivitySlider" 
+                                                Minimum="0.1" Maximum="2.0" Value="0.8" 
+                                                TickFrequency="0.1"
+                                                ValueChanged="Sensitivity_Changed"/>
+                                    </DockPanel>
+                                    
+                                    <DockPanel>
+                                        <TextBlock Text="Movement Method:" VerticalAlignment="Center" Width="200"/>
+                                        <ComboBox x:Name="MouseMethodCombo" 
+                                                  SelectedIndex="0"
+                                                  SelectionChanged="MouseMethod_Changed">
+                                            <ComboBoxItem Content="X11 XTest (Recommended)"/>
+                                            <ComboBoxItem Content="X11 XWarpPointer"/>
+                                            <ComboBoxItem Content="Wayland UInput"/>
+                                        </ComboBox>
+                                    </DockPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- About Tab -->
+            <TabItem Header="ℹ️ About">
+                <ScrollViewer>
+                    <StackPanel Margin="20" Spacing="15">
+                        <Border Background="#3d3d3d" CornerRadius="8" Padding="20">
+                            <StackPanel Spacing="15">
+                                <TextBlock Text="About Aimmy Linux" FontSize="22" FontWeight="Bold"/>
+                                <Separator Background="#555"/>
+                                
+                                <TextBlock TextWrapping="Wrap" LineHeight="22">
+                                    <Run Text="Aimmy Linux Edition is a lightweight, optimized port of Aimmy designed specifically for Linux systems."/>
+                                    <LineBreak/><LineBreak/>
+                                    <Run Text="• Optimized for low-end hardware (4GB RAM+)"/>
+                                    <LineBreak/>
+                                    <Run Text="• Full controller support (Xbox, PlayStation, Generic USB)"/>
+                                    <LineBreak/>
+                                    <Run Text="• ONNX Runtime with CPU and CUDA support"/>
+                                    <LineBreak/>
+                                    <Run Text="• X11 and Wayland compatibility"/>
+                                    <LineBreak/>
+                                    <Run Text="• Memory-efficient design"/>
+                                    <LineBreak/><LineBreak/>
+                                    <Run Text="Version: 1.0.0" FontWeight="Bold"/>
+                                    <LineBreak/>
+                                    <Run Text="Built with: .NET 8, Avalonia UI, SDL2"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+        </TabControl>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="#2d2d2d" CornerRadius="8" Padding="15" Margin="0,10,0,0">
+            <DockPanel>
+                <TextBlock x:Name="FooterStatusText" 
+                           Text="Ready" 
+                           VerticalAlignment="Center"
+                           Foreground="#888888"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="15">
+                    <TextBlock x:Name="FooterMemoryText" Text="RAM: 0 MB" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="FooterFPSText" Text="FPS: 0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+    </Grid>
+</Window>
