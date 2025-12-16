@@ -1,5 +1,22 @@
 # \ud83d\ude80 Aimmy Linux - Quick Start Guide
 
+## 🎉 NEW: Interactive Setup Wizard!
+
+**First-time users**: Aimmy Linux now includes an automatic setup wizard that detects your hardware and configures everything for you!
+
+**What it does:**
+1. Scans your system (CPU, RAM, GPU, controllers)
+2. Recommends optimal settings for YOUR hardware
+3. Tests your controller in real-time
+4. Helps you load a model
+5. Gets you running in minutes!
+
+**Just run:** `dotnet run` and follow the wizard!
+
+See [FIRST_TIME_SETUP.md](FIRST_TIME_SETUP.md) for complete walkthrough.
+
+---
+
 ## What Was Done?
 
 I've successfully ported **Aimmy** to Linux with extreme optimizations for your MacBook Pro 9.1 (4GB RAM, GT 650M) running Pop!_OS 24.04.
