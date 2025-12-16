@@ -27,6 +27,21 @@ Optimized for low-end systems with full controller support.
 - **RAM**: 8GB+
 - **GPU**: NVIDIA with CUDA support
 
+## 🎉 First Time Setup Wizard
+
+**NEW!** Aimmy Linux now includes an **interactive setup wizard** for first-time users!
+
+When you launch for the first time, the wizard will:
+- 🔍 **Auto-detect** your hardware (CPU, RAM, GPU, controller)
+- ⚙️ **Configure** optimal settings based on your system
+- 🎮 **Test** your controller with real-time feedback
+- 🤖 **Guide** you through model loading
+- ✅ **Verify** everything works before you start
+
+**No manual configuration needed!** Just run and follow the wizard.
+
+See [FIRST_TIME_SETUP.md](FIRST_TIME_SETUP.md) for detailed walkthrough.
+
 ## 🚀 Installation
 
 ### Prerequisites
